@@ -1,62 +1,166 @@
-/** Published films use real footage and explicitly separate human and AI contributions. */
-export const films = [{
-  id: 'watch-ultra',
-  title: 'Apple Watch Ultra',
-  format: 'TVC 广告片',
-  medium: 'AI 辅助 3D 产品影像',
-  description: '从结构拆解、表壳细节到完整产品，以三维影像呈现手表的结构与材质。',
-  myRole: '提出创作意见、反馈修改，并为成片添加 BGM。',
-  aiRole: 'Codex 执行 Blender 建模与渲染。',
-  workflow: 'Codex / Blender / 背景音乐添加',
-  duration: '22 秒',
-  resolution: '1080 × 1920',
-  frameRate: '30 fps',
-  aspect: '9:16',
-  width: 1080,
-  height: 1920,
-  practice: true,
-  video: 'assets/tvc/watch-ultra-tvc.mp4',
-  poster: 'assets/tvc/watch-ultra-frame-6.webp',
-  note: '个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。',
-  stills: [
-    {src: 'assets/tvc/watch-ultra-frame-2.webp', title: '结构展开', time: '00:04', description: '表壳、屏幕与内部结构的分层呈现。'},
-    {src: 'assets/tvc/watch-ultra-frame-4.webp', title: '表壳细节', time: '00:12', description: '近距离呈现金属表壳与产品背面。'},
-    {src: 'assets/tvc/watch-ultra-frame-6.webp', title: '完整形态', time: '00:20', description: '表盘、表壳与表带组合后的产品形象。'}
-  ]
-}, {
-  id: 'xiaomi-su7', title: '小米 SU7', format: '汽车广告片练习', medium: '产品影像练习',
-  description: '以行驶中的车身、灯组与夜景镜头，进行汽车产品影像练习。',
-  duration: '60 秒', resolution: '1280 × 720', frameRate: '30 fps', aspect: '16:9', width: 1280, height: 720, practice: true,
-  video: 'assets/tvc/xiaomi-su7.mp4', poster: 'assets/tvc/xiaomi-su7-frame-2.webp',
-  note: '个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。',
-  stills: [
-    {src:'assets/tvc/xiaomi-su7-frame-1.webp',title:'灯组细节',time:'00:12',description:'灯光与车身表面的近景。'},
-    {src:'assets/tvc/xiaomi-su7-frame-2.webp',title:'行驶镜头',time:'00:33',description:'夕照环境中的汽车侧面。'},
-    {src:'assets/tvc/xiaomi-su7-frame-3.webp',title:'夜景呈现',time:'00:49',description:'夜色中的车身、车轮与灯光。'}
-  ]
-}, {
-  id: 'nike-running', title: 'Nike 跑鞋', format: '运动产品广告片练习', medium: '产品影像练习',
-  description: '围绕鞋面材质、鞋底细节与跑步场景，展开运动产品影像练习。',
-  duration: '30 秒', resolution: '1280 × 720', frameRate: '30 fps', aspect: '16:9', width: 1280, height: 720, practice: true,
-  video: 'assets/tvc/nike-running.mp4', poster: 'assets/tvc/nike-running-frame-2.webp',
-  note: '个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。',
-  stills: [
-    {src:'assets/tvc/nike-running-frame-1.webp',title:'鞋面材质',time:'00:06',description:'鞋面织物与标识的近景。'},
-    {src:'assets/tvc/nike-running-frame-2.webp',title:'触地瞬间',time:'00:16',description:'鞋底与地面的接触画面。'},
-    {src:'assets/tvc/nike-running-frame-3.webp',title:'跑步场景',time:'00:24',description:'树荫与光线中的运动场景。'}
-  ]
-}, {
-  id: 'iphone-duo', title: 'iPhone Duo', format: '概念产品广告片练习', medium: '概念影像练习',
-  description: '以双屏与折叠形态为对象的概念产品影像练习。片中的 iPhone Duo 为创作概念。',
-  duration: '30 秒', resolution: '1210 × 672', frameRate: '30 fps', aspect: '1210:672', width: 1210, height: 672, practice: true,
-  video: 'assets/tvc/iphone-duo.mp4', poster: 'assets/tvc/iphone-duo-frame-2.webp',
-  note: '个人概念练习，非品牌官方广告或产品发布。',
-  stills: [
-    {src:'assets/tvc/iphone-duo-frame-1.webp',title:'结构细节',time:'00:06',description:'连接结构与机身细节。'},
-    {src:'assets/tvc/iphone-duo-frame-2.webp',title:'双屏形态',time:'00:16',description:'展开状态下的屏幕组合。'},
-    {src:'assets/tvc/iphone-duo-frame-3.webp',title:'形态对照',time:'00:24',description:'闭合与展开状态的并置。'}
-  ]
-}];
+/** Practice films: responsibilities and workflow confirmed by the author. */
+export const films = [
+  {
+    "id": "watch-ultra",
+    "title": "Apple Watch Ultra",
+    "format": "TVC 广告片",
+    "medium": "AI 辅助 3D 产品影像",
+    "description": "以结构拆解、表壳细节与完整产品形态为线索，通过三维影像呈现手表的结构、材质与光影。",
+    "myRole": "负责脚本撰写与视觉方向设定，并完成细节微调和成片配乐。",
+    "aiRole": "Codex 在 Blender 中完成资产制作、三维建模与渲染。",
+    "workflow": "脚本与视觉定调 → 分镜及关键帧出图 → 画面确认与调整 → Blender 动画渲染 → 成片微调与配乐",
+    "duration": "22 秒",
+    "resolution": "1080 × 1920",
+    "frameRate": "30 fps",
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "practice": true,
+    "video": "assets/tvc/watch-ultra-tvc.mp4",
+    "poster": "assets/tvc/watch-ultra-frame-6.webp",
+    "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
+    "stills": [
+      {
+        "src": "assets/tvc/watch-ultra-frame-2.webp",
+        "title": "结构展开",
+        "time": "00:04",
+        "description": "表壳、屏幕与内部结构的分层呈现。"
+      },
+      {
+        "src": "assets/tvc/watch-ultra-frame-4.webp",
+        "title": "表壳细节",
+        "time": "00:12",
+        "description": "近距离呈现金属表壳与产品背面。"
+      },
+      {
+        "src": "assets/tvc/watch-ultra-frame-6.webp",
+        "title": "完整形态",
+        "time": "00:20",
+        "description": "表盘、表壳与表带组合后的产品形象。"
+      }
+    ]
+  },
+  {
+    "id": "xiaomi-su7",
+    "title": "小米 SU7",
+    "format": "汽车广告片练习",
+    "medium": "产品影像练习",
+    "description": "以灯组细节、车身形态与行驶场景为主线，结合近景与环境镜头，呈现汽车的造型和光影。",
+    "duration": "60 秒",
+    "resolution": "1280 × 720",
+    "frameRate": "30 fps",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
+    "practice": true,
+    "video": "assets/tvc/xiaomi-su7.mp4",
+    "poster": "assets/tvc/xiaomi-su7-frame-2.webp",
+    "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
+    "stills": [
+      {
+        "src": "assets/tvc/xiaomi-su7-frame-1.webp",
+        "title": "灯组细节",
+        "time": "00:12",
+        "description": "灯光与车身表面的近景。"
+      },
+      {
+        "src": "assets/tvc/xiaomi-su7-frame-2.webp",
+        "title": "行驶镜头",
+        "time": "00:33",
+        "description": "夕照环境中的汽车侧面。"
+      },
+      {
+        "src": "assets/tvc/xiaomi-su7-frame-3.webp",
+        "title": "夜景呈现",
+        "time": "00:49",
+        "description": "夜色中的车身、车轮与灯光。"
+      }
+    ],
+    "myRole": "负责脚本撰写、视觉方向设定与资产制作，并完成生成结果的审核、细节微调和成片配乐。",
+    "aiRole": "Muse 根据脚本、视觉设定及确认后的资产生成视频。",
+    "workflow": "脚本与视觉定调 → 分镜及关键帧出图 → 画面确认与调整 → Muse 视频生成 → 成片微调与配乐"
+  },
+  {
+    "id": "nike-running",
+    "title": "Nike 跑鞋",
+    "format": "运动产品广告片练习",
+    "medium": "产品影像练习",
+    "description": "围绕鞋面材质、鞋底细节与跑步场景组织镜头，探索运动产品在细节特写与动态画面中的视觉表现。",
+    "duration": "30 秒",
+    "resolution": "1280 × 720",
+    "frameRate": "30 fps",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
+    "practice": true,
+    "video": "assets/tvc/nike-running.mp4",
+    "poster": "assets/tvc/nike-running-frame-2.webp",
+    "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
+    "stills": [
+      {
+        "src": "assets/tvc/nike-running-frame-1.webp",
+        "title": "鞋面材质",
+        "time": "00:06",
+        "description": "鞋面织物与标识的近景。"
+      },
+      {
+        "src": "assets/tvc/nike-running-frame-2.webp",
+        "title": "触地瞬间",
+        "time": "00:16",
+        "description": "鞋底与地面的接触画面。"
+      },
+      {
+        "src": "assets/tvc/nike-running-frame-3.webp",
+        "title": "跑步场景",
+        "time": "00:24",
+        "description": "树荫与光线中的运动场景。"
+      }
+    ],
+    "myRole": "负责脚本撰写、视觉方向设定与资产制作，并完成生成结果的审核、细节微调和成片配乐。",
+    "aiRole": "Muse 根据脚本、视觉设定及确认后的资产生成视频。",
+    "workflow": "脚本与视觉定调 → 分镜及关键帧出图 → 画面确认与调整 → Muse 视频生成 → 成片微调与配乐"
+  },
+  {
+    "id": "iphone-duo",
+    "title": "iPhone Duo",
+    "format": "概念产品广告片练习",
+    "medium": "概念影像练习",
+    "description": "围绕双屏与折叠形态展开概念演绎，通过结构特写与形态对照，呈现产品闭合和展开时的设计想象。片中的 iPhone Duo 为创作概念。",
+    "duration": "30 秒",
+    "resolution": "1210 × 672",
+    "frameRate": "30 fps",
+    "aspect": "1210:672",
+    "width": 1210,
+    "height": 672,
+    "practice": true,
+    "video": "assets/tvc/iphone-duo.mp4",
+    "poster": "assets/tvc/iphone-duo-frame-2.webp",
+    "note": "个人概念练习，非品牌官方广告或产品发布。",
+    "stills": [
+      {
+        "src": "assets/tvc/iphone-duo-frame-1.webp",
+        "title": "结构细节",
+        "time": "00:06",
+        "description": "连接结构与机身细节。"
+      },
+      {
+        "src": "assets/tvc/iphone-duo-frame-2.webp",
+        "title": "双屏形态",
+        "time": "00:16",
+        "description": "展开状态下的屏幕组合。"
+      },
+      {
+        "src": "assets/tvc/iphone-duo-frame-3.webp",
+        "title": "形态对照",
+        "time": "00:24",
+        "description": "闭合与展开状态的并置。"
+      }
+    ],
+    "myRole": "负责生成结果的审核确认、细节微调与成片配乐。",
+    "aiRole": "Muse 完成脚本撰写、视觉方向设定、资产制作与视频生成。",
+    "workflow": "Muse 脚本、视觉定调与资产制作 → 分镜及关键帧出图 → 画面确认与调整 → Muse 视频生成 → 成片微调与配乐"
+  }
+];
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -79,8 +183,9 @@ export function filmArticle(film) {
         <p class="film-format">${escape(film.medium)}</p>
         <p class="film-description">${escape(film.description)}</p>
         ${film.myRole?`<dl class="film-credits">
-          <div><dt>我的工作</dt><dd>${escape(film.myRole)}</dd></div>
-          <div><dt>AI 辅助制作</dt><dd>${escape(film.aiRole)}</dd></div>
+          <div><dt>个人职责</dt><dd>${escape(film.myRole)}</dd></div>
+          <div><dt>AI 协作</dt><dd>${escape(film.aiRole)}</dd></div>
+          <div><dt>制作流程</dt><dd>${escape(film.workflow)}</dd></div>
         </dl>`:''}
         <ul class="film-specs" aria-label="网页播放版本信息"><li>${escape(film.duration)}</li><li>${escape(film.resolution)}</li><li>${escape(film.frameRate)}</li></ul>
         <p class="film-disclosure">${escape(film.note)}</p>
