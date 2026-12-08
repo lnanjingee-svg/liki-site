@@ -1,5 +1,6 @@
 import {categories, projects} from './data.js';
 import {films} from './films.js';
+import {portraitHero} from './hero.js';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -11,8 +12,8 @@ function folder(category) {
 }
 
 export function homePage() {
-  return `<section class="home-layout view-enter" aria-labelledby="page-title">
-    <div class="home-intro"><p class="eyebrow">李琪 · 设计作品集</p><h1 id="page-title">视觉设计<br><span>与影像创作</span></h1><p class="home-description">围绕形象、平面与动态影像的创作实践。</p><p class="home-index"><strong>${projects.length+films.length}</strong> 项作品<span>2026</span></p></div>
+  return `${portraitHero()}<section class="home-layout view-enter portrait-catalog" id="home-catalog" aria-labelledby="catalog-title">
+    <div class="home-intro"><p class="eyebrow">李琪 · 设计作品集</p><h2 id="catalog-title">作品档案</h2><p class="home-description">围绕形象、平面与动态影像的创作实践。</p></div>
     <div class="archive-cabinet"><div class="cabinet-heading"><span>作品目录</span><span>选择一个板块</span></div><div class="archive-grid">${categories.map(folder).join('')}</div><p class="cabinet-note">点击分类，再选择想看的项目。</p></div>
   </section>`;
 }

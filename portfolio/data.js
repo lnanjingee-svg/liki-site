@@ -78,7 +78,7 @@ export const projects = [
  chapter('experience','体验设计','从引导星到圣诞祝福',[
  page('点亮冬夜','点击引导星进入流星雨，再通过拉绳点灯，呈现圣诞树与礼物场景。',image(old('interaction/christmas-cover.webp'),'圣诞树与冬夜场景 · 真实录屏画面'))]),
  chapter('demo','交互演示','观看完整操作录屏',[
- {title:'冬夜来信 · 作品演示',description:'观看点灯、选取礼物与展开祝福的操作录屏。实际交互作品也保留独立体验入口。',video:old('interaction/christmas-demo.mp4'),poster:old('interaction/christmas-cover.webp'),videoLabel:'冬夜来信圣诞交互作品演示录屏'}]),
+ {title:'冬夜来信 · 作品演示',description:'观看点灯、选取礼物与展开祝福的操作录屏。实际交互作品也保留独立体验入口。',video:'https://liqistudio.art/portfolio/assets/interaction/christmas-demo.mp4',poster:old('interaction/christmas-cover.webp'),videoLabel:'冬夜来信圣诞交互作品演示录屏'}]),
  chapter('gifts','礼物与反馈','在操作中展开祝福',[
  page('礼盒与祝福卡','通过蝴蝶的停留选择礼物，礼盒来到面前后再展开祝福；支持鼠标操作与可选手势体验。',image(old('interaction/christmas-gift.webp'),'礼物选取与展开 · 真实录屏画面'),image(old('interaction/christmas-tree.webp'),'圣诞树、极光与礼物 · 真实录屏画面'))])]}
 ];

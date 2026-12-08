@@ -16,7 +16,7 @@ export const films = [
     "width": 1080,
     "height": 1920,
     "practice": true,
-    "video": "assets/tvc/watch-ultra-tvc.mp4",
+    "video": "https://liqistudio.art/portfolio/assets/tvc/watch-ultra-tvc.mp4",
     "poster": "assets/tvc/watch-ultra-frame-6.webp",
     "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
     "stills": [
@@ -53,7 +53,7 @@ export const films = [
     "width": 1280,
     "height": 720,
     "practice": true,
-    "video": "assets/tvc/xiaomi-su7.mp4",
+    "video": "https://liqistudio.art/portfolio/assets/tvc/xiaomi-su7.mp4",
     "poster": "assets/tvc/xiaomi-su7-frame-2.webp",
     "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
     "stills": [
@@ -93,7 +93,7 @@ export const films = [
     "width": 1280,
     "height": 720,
     "practice": true,
-    "video": "assets/tvc/nike-running-v2.mp4",
+    "video": "https://liqistudio.art/portfolio/assets/tvc/nike-running-v2.mp4",
     "poster": "assets/tvc/nike-running-v2-frame-2.webp",
     "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
     "stills": [
@@ -133,7 +133,7 @@ export const films = [
     "width": 1280,
     "height": 720,
     "practice": true,
-    "video": "assets/tvc/iphone-duo-v2.mp4",
+    "video": "https://liqistudio.art/portfolio/assets/tvc/iphone-duo-v2.mp4",
     "poster": "assets/tvc/iphone-duo-v2-frame-2.webp",
     "note": "个人概念练习，非品牌官方广告或产品发布。",
     "stills": [

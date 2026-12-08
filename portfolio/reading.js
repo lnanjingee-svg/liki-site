@@ -21,4 +21,16 @@ export function readingDocument({category,projects}){
  return `<section class="reading-layout view-enter" aria-labelledby="page-title"><aside class="reading-rail"><p class="eyebrow">${category.title}</p><nav aria-label="作品内容导航">${projects.map(p=>`<div>${p.chapters.map(c=>`<button class="reading-chapter-link" type="button" data-jump="${chapterAnchor(p,c)}">${c.title}</button>`).join('')}</div>`).join('')}</nav><a class="reading-back" href="#/category/${category.id}">返回项目列表</a></aside><div class="reading-content">${projects.map(caseArticle).join('')}<div class="reading-end"><a class="pill-button" href="#/category/${category.id}">返回${category.title}</a><a class="reading-contact" href="#/contact">联系我</a></div></div></section>`;
 }
 
-export function aboutPortraitPage(){return `<section class="about-layout view-enter" aria-labelledby="page-title"><div class="about-art has-avatar has-anime"><img src="assets/avatar-anime-fullbody-v1.webp" alt="参考李琪本人照片绘制的动漫全身站姿，黑色短发、浅灰衬衫、深色长裤和白色休闲鞋" width="1024" height="1536"></div><div class="about-copy"><p class="eyebrow">关于我</p><h1 id="page-title">李琪</h1><p class="about-position">视觉设计与 AIGC 创作</p><p>西安美术学院实验艺术背景。实践涉及 IP 形象、文创包装、平面视觉、AIGC 内容与交互体验。</p><p>在创作中关注图像的情绪、材质与色彩，也关注作品如何被观看和使用。</p><dl class="about-facts"><div><dt>设计实践</dt><dd>IP / 品牌应用 / 平面视觉</dd></div><div><dt>创作方式</dt><dd>AI 辅助创作 / 图像迭代 / 视觉修改</dd></div><div><dt>影像与体验</dt><dd>产品影像练习 / 交互体验</dd></div></dl><a class="pill-button" href="assets/liqi-resume.pdf" download>下载简历</a></div></section>`;}
+export function aboutPortraitPage(){
+ return `<section class="about-layout about-work-profile view-enter" aria-labelledby="page-title">
+  <div class="about-copy">
+   <p class="eyebrow">关于我</p><h1 id="page-title">李琪 <small lang="en">Liki</small></h1>
+   <p class="about-now">我在西安美术学院读实验艺术硕士，目前在做品牌视觉、AIGC 影像和交互作品。</p>
+   <section class="about-contact" aria-labelledby="about-contact-title">
+    <h2 id="about-contact-title">联系</h2>
+    <a class="about-email" href="mailto:1451388740@qq.com">1451388740@qq.com</a>
+    <div class="about-contact-links"><a href="https://liqistudio.art" target="_blank" rel="noreferrer">艺术网站</a></div>
+   </section>
+  </div>
+ </section>`;
+}

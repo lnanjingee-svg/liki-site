@@ -31,5 +31,40 @@ body{background:#030914;color:var(--ink)}
 .document-image,.case-hero,.about-art.has-anime,.work-cover,.folder-face{color-scheme:light}
 a:focus-visible,button:focus-visible,video:focus-visible{outline-color:#8abaff}
 ::selection{background:#87b8f0;color:#061326}
-#welcome-trigger{color:#262923}.welcome-quote,.welcome-author{color:#50554d}
+#welcome-trigger{color:#f3f6ff}.welcome-quote,.welcome-author{color:#d9e4f6}
 @media(prefers-reduced-motion:reduce){.ambient-ocean:before,.ambient-ocean:after{animation:none;will-change:auto}}
+
+/* Keep the optional welcome animation separate from the route to the work. */
+.intro[hidden]{display:none}
+.intro > .intro-skip{
+ position:absolute;inset:auto max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) auto;z-index:3;
+ width:auto;height:auto;min-height:44px;padding:9px 18px;border:1px solid #c9c6ba;border-radius:100px;
+ background:#20364e;color:#edf3fe;border-color:#b5cbe565;font-size:.875rem;line-height:1.4;letter-spacing:normal;
+}
+.intro > .intro-skip:hover{background:#34516b;border-color:#d0e3f790}
+.intro > .intro-skip:focus-visible{outline:2px solid #d5e7ff;outline-offset:4px}
+@media(max-width:760px){
+ .site-header nav{gap:clamp(5px,2vw,14px)}
+ .site-header nav .resume-link{display:inline-flex;padding-inline:clamp(6px,2vw,12px)}
+}
+
+/* One unbroken canvas behind navigation, content, and footer. */
+#shell .site-header,#shell .location-bar,#shell .status-bar{background:transparent;backdrop-filter:none;border:0}
+#shell .identity{gap:9px}
+#shell .identity .identity-name{color:#f3f6fc;font:600 1.05rem/1.2 var(--font-body,system-ui),sans-serif;letter-spacing:.04em}
+#shell .identity>small{color:#c6d5e8;font:500 .8rem/1 system-ui,sans-serif;letter-spacing:.02em}
+.sky-flow{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.sky-traces,.sky-stars{position:absolute;inset:-7%;background-repeat:no-repeat;background-size:cover;background-position:center;will-change:transform,opacity}
+.sky-traces{background-image:url("assets/hero/sky-traces.svg");opacity:.85;animation:trace-current 33s ease-in-out infinite alternate}
+.sky-stars{background-image:url("assets/hero/sky-stars.svg");animation:star-current 25s ease-in-out infinite alternate}
+.sky-stars-far{opacity:.45;animation:far-current 41s ease-in-out infinite alternate}
+@keyframes trace-current{from{transform:translate3d(-2%,-1%,0) scale(1.01)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+@keyframes star-current{from{transform:translate3d(-2%,2%,0);opacity:.62}to{transform:translate3d(3%,-3%,0);opacity:.94}}
+@keyframes far-current{from{transform:translate3d(2%,-4%,0) scaleX(-1);opacity:.40}to{transform:translate3d(-3%,3%,0) scaleX(-1);opacity:.64}}
+@media(max-width:760px){#shell .identity{gap:6px}}
+@media(prefers-reduced-motion:reduce){.sky-traces,.sky-stars{animation:none;will-change:auto}}
+.intro:not(.ready){background:#2b465f}
+.welcome-hint{font:500 15px system-ui,sans-serif;color:#edf3fe;letter-spacing:.12em}
+.intro>#welcome-trigger:focus-visible{outline:2px solid #d5e7ff;outline-offset:-7px}
+.intro.ready>#skip-intro{color:#edf3fe}
+.intro>#welcome-trigger:focus-visible{outline:1px solid #d5e7ff50}
