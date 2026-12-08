@@ -88,29 +88,29 @@ export const films = [
     "description": "围绕鞋面材质、鞋底细节与跑步场景组织镜头，探索运动产品在细节特写与动态画面中的视觉表现。",
     "duration": "30 秒",
     "resolution": "1280 × 720",
-    "frameRate": "30 fps",
+    "frameRate": "60 fps",
     "aspect": "16:9",
     "width": 1280,
     "height": 720,
     "practice": true,
-    "video": "assets/tvc/nike-running.mp4",
-    "poster": "assets/tvc/nike-running-frame-2.webp",
+    "video": "assets/tvc/nike-running-v2.mp4",
+    "poster": "assets/tvc/nike-running-v2-frame-2.webp",
     "note": "个人练习，非品牌官方广告。品牌与产品名称仅用于说明创作对象。",
     "stills": [
       {
-        "src": "assets/tvc/nike-running-frame-1.webp",
+        "src": "assets/tvc/nike-running-v2-frame-1.webp",
         "title": "鞋面材质",
         "time": "00:06",
         "description": "鞋面织物与标识的近景。"
       },
       {
-        "src": "assets/tvc/nike-running-frame-2.webp",
+        "src": "assets/tvc/nike-running-v2-frame-2.webp",
         "title": "触地瞬间",
         "time": "00:16",
         "description": "鞋底与地面的接触画面。"
       },
       {
-        "src": "assets/tvc/nike-running-frame-3.webp",
+        "src": "assets/tvc/nike-running-v2-frame-3.webp",
         "title": "跑步场景",
         "time": "00:24",
         "description": "树荫与光线中的运动场景。"
@@ -127,30 +127,30 @@ export const films = [
     "medium": "概念影像练习",
     "description": "围绕双屏与折叠形态展开概念演绎，通过结构特写与形态对照，呈现产品闭合和展开时的设计想象。片中的 iPhone Duo 为创作概念。",
     "duration": "30 秒",
-    "resolution": "1210 × 672",
-    "frameRate": "30 fps",
-    "aspect": "1210:672",
-    "width": 1210,
-    "height": 672,
+    "resolution": "1280 × 720",
+    "frameRate": "60 fps",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
     "practice": true,
-    "video": "assets/tvc/iphone-duo.mp4",
-    "poster": "assets/tvc/iphone-duo-frame-2.webp",
+    "video": "assets/tvc/iphone-duo-v2.mp4",
+    "poster": "assets/tvc/iphone-duo-v2-frame-2.webp",
     "note": "个人概念练习，非品牌官方广告或产品发布。",
     "stills": [
       {
-        "src": "assets/tvc/iphone-duo-frame-1.webp",
+        "src": "assets/tvc/iphone-duo-v2-frame-1.webp",
         "title": "结构细节",
         "time": "00:06",
         "description": "连接结构与机身细节。"
       },
       {
-        "src": "assets/tvc/iphone-duo-frame-2.webp",
+        "src": "assets/tvc/iphone-duo-v2-frame-2.webp",
         "title": "双屏形态",
         "time": "00:16",
         "description": "展开状态下的屏幕组合。"
       },
       {
-        "src": "assets/tvc/iphone-duo-frame-3.webp",
+        "src": "assets/tvc/iphone-duo-v2-frame-3.webp",
         "title": "形态对照",
         "time": "00:24",
         "description": "闭合与展开状态的并置。"
