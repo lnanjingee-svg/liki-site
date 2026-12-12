@@ -7,7 +7,8 @@ export const categories = [
  {id:'ip-brand',number:'01',title:'IP 与品牌应用',en:'CHARACTERS & BRAND',color:'#d2c1ed',count:'02',cover:art('ip-v3-main'),second:art('gift-bag1'),type:'characters',description:'从一个角色出发，让形象走进不同的日常载体。'},
  {id:'aigc',number:'02',title:'AIGC 视觉',en:'VISUAL DESIGN',color:'#deedab',count:'03',cover:old('wallpaper.webp'),type:'wallpaper',description:'系列壁纸、短剧视觉资产与平面传播设计。'},
  {id:'aigc-film',number:'03',title:'AIGC 广告片',en:'PRODUCT FILMS',color:'#f5c5a5',count:'04',cover:old('tvc/xiaomi-su7-frame-2.webp'),type:'film',description:'四支产品广告影像，均为个人练习，非品牌官方广告。'},
- {id:'interaction',number:'04',title:'交互体验',en:'INTERACTIVE WORK',color:'#bdd6e0',count:'02',cover:old('interaction/christmas-cover.webp'),type:'interaction',description:'纸飞机毕业晚会与冬夜来信圣诞互动作品。'}
+ {id:'ai-story',number:'04',title:'AI 剧情片',en:'NARRATIVE FILMS',color:'#b8c9ed',count:'09',cover:old('stories/red-coat-band-cover.webp'),type:'story',description:'八支生成式剧情短片与一支手绘风格 MV，均为个人创作练习。'},
+ {id:'interaction',number:'05',title:'交互体验',en:'INTERACTIVE WORK',color:'#bdd6e0',count:'02',cover:old('interaction/christmas-cover.webp'),type:'interaction',description:'纸飞机毕业晚会与冬夜来信圣诞互动作品。'}
 ];
 export const projects = [
  {id:'hospital-ip',category:'ip-brand',number:'01',title:'医院 IP 形象设计',short:'医院 IP 形象设计',en:'CHARACTER DESIGN',cover:art('ip-v3-main'),second:art('ip-v1-main'),stage:'形象提案 / 方案探索',color:'#d2c1ed',contain:true,

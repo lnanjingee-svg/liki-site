@@ -1,0 +1,42 @@
+/* Narrative work uses the existing archive and player, with room for a quiet opening line. */
+.story-quote{margin:0 0 28px;padding:0 0 0 20px;border-left:2px solid #a7c8ee;font-family:var(--font-display);font-size:clamp(22px,2.5vw,32px);line-height:1.7;letter-spacing:.02em;color:#e5efff}
+.story-intent{margin:0 0 30px;max-width:46rem}
+.story-intent h3{font-size:16px;font-weight:500;color:var(--ink);margin:0 0 10px}
+.story-intent p{font-size:16px;line-height:1.95;color:var(--muted);margin:0}
+.film-feature.is-story .film-copy{max-width:800px}
+.film-feature.is-story .film-description{max-width:46rem}
+.work-collection.is-paginated{grid-template-rows:auto minmax(0,1fr) auto;gap:20px;height:100%}
+.collection-pagination{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.collection-pagination a,.collection-pagination span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+.collection-pagination a:hover{background:#a9cfff15;border-color:#9ec2ec}
+.collection-pagination [aria-current]{background:#d7e7fc;color:#071426;border-color:#d7e7fc}
+.collection-pagination [aria-disabled]{opacity:.4}
+.work-grid[data-count="1"]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);width:min(100%,740px);margin-inline:auto}
+.work-card.is-film .work-card-label>span{max-width:11em;text-align:right}
+.folder-story .folder-art>img{width:94%;height:90%;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(0 9px 8px #13253933)}
+#view>.portrait-catalog{grid-template-columns:32% minmax(0,1fr);gap:28px;min-height:660px}
+.portrait-catalog .archive-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(240px,1fr));gap:35px 22px}
+.portrait-catalog .folder-title{font-size:clamp(18px,1.6vw,24px)}
+@media(max-width:1100px){
+ #view>.portrait-catalog{grid-template-columns:1fr;grid-template-rows:auto auto;gap:24px;min-height:0}
+ .portrait-catalog .home-intro{display:block;padding:0}
+ .portrait-catalog .home-description{max-width:none;margin:0}
+ .portrait-catalog .archive-cabinet{padding:0}
+ .portrait-catalog .archive-grid{grid-template-rows:repeat(2,minmax(210px,1fr))}
+}
+@media(max-width:760px){
+ .story-quote{padding-left:15px;font-size:24px;margin-bottom:24px}
+ .portrait-catalog .archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,230px);gap:32px 18px}
+ .portrait-catalog .archive-cabinet{grid-template-rows:auto auto auto}
+ .portrait-catalog .folder-title{font-size:18px}
+ .work-collection.is-paginated{gap:14px}
+ .work-card.is-film .work-card-label>span{text-align:left;font-size:12px;max-width:none}
+ .work-card.is-film .work-card-label h2{font-size:16px;line-height:1.45}
+ .collection-pagination{gap:5px;font-size:13px}
+ .collection-pagination a,.collection-pagination span{padding-inline:9px}
+}
+@media(max-height:580px){
+ #view[data-screen="category"]{overflow-y:auto}
+ #view>.work-collection.is-paginated{height:auto;min-height:100%;grid-template-rows:auto auto auto}
+ .work-collection.is-paginated .work-grid{height:420px;min-height:420px}
+}

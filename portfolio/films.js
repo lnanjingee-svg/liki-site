@@ -165,23 +165,28 @@ export const films = [
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function filmArticle(film) {
-  return `<article class="film-feature ${film.height>film.width?'is-portrait':'is-landscape'}" id="film-${escape(film.id)}" style="--film-ratio:${film.width}/${film.height}">
+  const isStory=film.category==='ai-story';
+  const practice=isStory?'个人练习 · '+film.format:'个人练习 · 非品牌官方广告';
+  return `<article class="film-feature ${film.height>film.width?'is-portrait':'is-landscape'} ${isStory?'is-story':''}" id="film-${escape(film.id)}" style="--film-ratio:${film.width}/${film.height}">
     <div class="film-feature-grid">
       <div class="film-screen-column">
         <div class="film-player-shell">
-          <video class="film-player" controls playsinline preload="none" width="${film.width}" height="${film.height}" poster="${escape(film.poster)}" aria-label="${escape(film.title)} 广告片个人练习，含音轨">
+          <video class="film-player" controls playsinline preload="none" width="${film.width}" height="${film.height}" poster="${escape(film.poster)}" aria-label="${escape(film.title)} ${isStory?escape(film.format):'广告片'}个人练习，含音轨">
             <source src="${escape(film.video)}" type="video/mp4">
             <a href="${escape(film.video)}">下载影片观看副本</a>
           </video>
           <p class="film-media-error" role="status" hidden>影片暂时未能加载，请尝试下方的下载入口。</p>
         </div>
-        <div class="film-playback-note"><span>含背景音乐</span><a href="${escape(film.video)}" download>下载观看副本</a></div>
+        <div class="film-playback-note"><span>${escape(film.audioLabel||'含背景音乐')}</span><a href="${escape(film.video)}" download>下载观看副本</a></div>
       </div>
       <div class="film-copy">
-        <p class="film-practice">个人练习 · 非品牌官方广告</p>
-        <h2>作品说明</h2>
+        ${film.quote?`<blockquote class="story-quote">${escape(film.quote)}</blockquote>`:''}
+        <p class="film-practice">${escape(practice)}</p>
+        <h2>${isStory?'创作概念':'作品说明'}</h2>
         <p class="film-format">${escape(film.medium)}</p>
         <p class="film-description">${escape(film.description)}</p>
+        ${film.intent?`<section class="story-intent"><h3>想表达的</h3><p>${escape(film.intent)}</p></section>`:''}
+        ${film.method?`<dl class="film-credits"><div><dt>影像方法</dt><dd>${escape(film.method)}</dd></div></dl>`:''}
         ${film.myRole?`<dl class="film-credits">
           <div><dt>个人职责</dt><dd>${escape(film.myRole)}</dd></div>
           <div><dt>AI 协作</dt><dd>${escape(film.aiRole)}</dd></div>
@@ -198,11 +203,14 @@ export function filmArticle(film) {
   </article>`;
 }
 
-export function filmsPage(film) {
+export function filmsPage(film,backHref) {
+  const isStory=film.category==='ai-story';
+  const categoryTitle=isStory?'AI 剧情片':'AIGC 广告片';
+  const returnHref=backHref||`#/category/${isStory?'ai-story':'aigc-film'}`;
   return `<section class="films-layout view-enter" aria-labelledby="page-title">
-    <header class="film-masthead"><div><p class="film-eyebrow">AIGC 广告片 / 个人练习</p><h1 id="page-title">${escape(film.title)}</h1></div><p class="film-header-note">${escape(film.format)}<br><span>非品牌官方广告</span></p></header>
+    <header class="film-masthead"><div><p class="film-eyebrow">${categoryTitle} / 个人练习</p><h1 id="page-title">${escape(film.title)}</h1></div><p class="film-header-note">${escape(film.format)}<br><span>${isStory?'独立影像练习':'非品牌官方广告'}</span></p></header>
     ${filmArticle(film)}
-    <footer class="film-end"><div><p class="film-eyebrow">作品浏览</p><h2>其他广告片练习</h2></div><div><a class="film-button" href="#/category/aigc-film">返回广告片列表</a><a href="#/contact">联系我</a></div></footer>
+    <footer class="film-end"><div><p class="film-eyebrow">作品浏览</p><h2>${isStory?'继续浏览剧情与影像练习':'其他广告片练习'}</h2></div><div><a class="film-button" href="${escape(returnHref)}">${isStory?'返回剧情片列表':'返回广告片列表'}</a><a href="#/contact">联系我</a></div></footer>
   </section>`;
 }
 

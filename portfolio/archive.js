@@ -1,7 +1,8 @@
 import {BurnIntro} from './burn.js';
 import {categories,projects,getCategory,getProject} from './data.js';
-import {films,getFilm,filmsPage} from './films.js';
-import {homePage,collectionPage} from './catalog.js';
+import {getFilm,filmsPage} from './films.js';
+import {getStory} from './stories.js';
+import {homePage,collectionPage,collectionItems,collectionPageSize} from './catalog.js';
 import {readingDocument,aboutPortraitPage} from './reading.js';
 
 const view=document.querySelector('#view');
@@ -22,11 +23,19 @@ function parseRoute(){
  if(parts.length===1&&parts[0]==='tvc')return{kind:'category',category:getCategory('aigc-film'),parent:'#/'};
  if(parts[0]==='category'&&parts.length===2){
   const category=getCategory(parts[1]==='graphic'?'aigc':parts[1]);
-  if(category)return{kind:'category',category,parent:'#/'};
+  if(category){
+   const requested=Number(new URLSearchParams(query).get('page')||1);
+   const page=Math.min(Math.ceil(collectionItems(category).length/collectionPageSize),Math.max(1,Number.isFinite(requested)?Math.floor(requested):1));
+   return{kind:'category',category,page,parent:'#/'};
+  }
  }
  if(parts[0]==='film'&&parts.length===2){
-  const film=getFilm(parts[1]);
-  if(film)return{kind:'film',film,category:getCategory('aigc-film'),parent:categoryURL('aigc-film')};
+  const film=getFilm(parts[1])||getStory(parts[1]);
+  if(film){
+   const category=getCategory(film.category||'aigc-film');
+   const page=Math.floor(collectionItems(category).findIndex(item=>item.id===film.id)/collectionPageSize)+1;
+   return{kind:'film',film,category,parent:categoryURL(category.id)+(page>1?'?page='+page:'')};
+  }
  }
  if(parts[0]==='project'){
   const project=getProject(parts[1]);
@@ -56,7 +65,7 @@ function render(){
  view.querySelectorAll('video').forEach(video=>video.pause());
  current=parseRoute();
  const crumbs=[['作品','#/']];
- if(current.category)crumbs.push([current.category.title,categoryURL(current.category.id)]);
+ if(current.category)crumbs.push([current.category.title,current.kind==='film'?current.parent:categoryURL(current.category.id)]);
  if(current.project)crumbs.push([current.project.short,projectURL(current.project.id)]);
  if(current.film)crumbs.push([current.film.title,`#/film/${current.film.id}`]);
  if(current.chapter)crumbs.push([current.chapter.title,detailURL(current.project.id,current.chapter.id,current.index)]);
@@ -72,9 +81,9 @@ function render(){
  });
  view.dataset.screen=current.kind;
  if(current.kind==='home')view.innerHTML=homePage();
- else if(current.kind==='category')view.innerHTML=collectionPage(current.category);
+ else if(current.kind==='category')view.innerHTML=collectionPage(current.category,current.page);
  else if(current.kind==='project'||current.kind==='detail')view.innerHTML=readingDocument({category:current.category,projects:[current.project],single:true});
- else if(current.kind==='film')view.innerHTML=filmsPage(current.film);
+ else if(current.kind==='film')view.innerHTML=filmsPage(current.film,current.parent);
  else if(current.kind==='about')view.innerHTML=aboutPortraitPage();
  else view.innerHTML='<section class="missing-layout"><h1 id="page-title">没有找到这个项目</h1><a class="pill-button" href="#/">返回作品目录</a></section>';
  const title=view.querySelector('h1')?.textContent||'设计作品集';
